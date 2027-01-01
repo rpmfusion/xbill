@@ -1,6 +1,6 @@
 Name:           xbill
 Version:        2.1
-Release:        30%{?dist}
+Release:        31%{?dist}
 Summary:        Stop Bill from loading his OS into all the computers
 License:        GPL-1.0-or-later
 URL:            http://www.xbill.org/
@@ -17,6 +17,9 @@ Patch2:         %{name}-2.1-score.patch
 Patch3:         %{name}-2.1-dropsgid.patch
 # Gentoo
 Patch4:         %{name}-2.1-gcc14.patch
+# Andrea Musuruane
+# Remove XPMEXT section from bsd.xpm - no longer supported in F45+ gtk2
+Patch5:         %{name}-2.1-bsd_logo.patch
 
 BuildRequires:  gcc
 BuildRequires:  libtool
@@ -37,13 +40,7 @@ and it is very popular at Red Hat.
 
 
 %prep
-%setup -q
-%patch -P 0 -p1 -b .backup
-%patch -P 1 -p1 -b .backup
-# Patch2 must be applied before patch3
-%patch -P 2 -p1 -b .backup
-%patch -P 3 -p1 -b .backup
-%patch -P 4 -p1 -b .backup
+%autosetup -p1
 
 
 %build
@@ -92,6 +89,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.appdata
 
 
 %changelog
+* Fri Jan 01 2027 Andrea Musuruane <musuruan@gmail.com> - 2.1-31
+- Remove XPMEXT section from bsd.xpm (rfbz #7628)
+
 * Sun Aug 02 2026 RPM Fusion Release Engineering <leigh123linux@rpmfusion.org> - 2.1-30
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

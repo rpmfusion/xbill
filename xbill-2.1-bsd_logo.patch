@@ -1,0 +1,22 @@
+diff -durN xbill-2.1.orig/pixmaps/bsd.xpm xbill-2.1/pixmaps/bsd.xpm
+--- xbill-2.1.orig/pixmaps/bsd.xpm	2001-10-17 05:16:48.000000000 +0200
++++ xbill-2.1/pixmaps/bsd.xpm	2027-01-01 14:26:28.731221534 +0100
+@@ -1,6 +1,6 @@
+ /* XPM */
+ static char * bsd_xpm[] = {
+-"28 24 6 1 XPMEXT",
++"28 24 6 1 ",
+ "      c #e0ffff",
+ ".     c #cd5c5c",
+ "X     c #888888",
+@@ -30,9 +30,4 @@
+ "           ..o...   ....    ",
+ "        +...++...       .   ",
+ "        ... .....     ..    ",
+-"             ..             ",
+-"XPMEXT copyright",
+-"Copyright © 1988, Marshall Kirk McKusick",
+-"All Rights Reserved.  Reproduced with permission.",
+-"",
+-"XPMENDEXT"};
++"             ..             "};
